@@ -5,7 +5,6 @@ let aiScore = 0
   Initialize shortcut variabales such as "random" for math.random 
   Make the value of random a whole number
 */
-let random = Math.floor(Math.random() * 3)
 /*
   Make a function called "getAiChoice" 
     Initilize variable "choice"
@@ -23,13 +22,13 @@ let random = Math.floor(Math.random() * 3)
 */
 
 function getAiChoice() {
-  let randomNum = random
-
-  if (randomNum === 1) {
+  let randomNum = Math.floor(Math.random() * 3)
+  console.log(randomNum)
+  if (randomNum === 0) {
     return "rock"
-  } else if (randomNum === 2) {
+  } else if (randomNum === 1) {
     return "paper"
-  } else if (randomNum === 3) {
+  } else if (randomNum === 2) {
     return "scissor"
   }
 
@@ -59,9 +58,8 @@ function getAiChoice() {
 */
 
 function getUserChoice() {
-  let choice = prompt("Rock, Paper, or Scissor?", String)
+  let choice = prompt("Rock, Paper, or Scissor?")
   choice = choice.toLowerCase()
-
   if (choice === "rock") {
     return choice
   } else if (choice === "paper") {
@@ -93,6 +91,8 @@ function getUserChoice() {
 */
 
 function compareChoices(userChoice, aiChoice) {
+  // console.log("user: " + userChoice)
+  // console.log("AI: " + aiChoice)
   if (userChoice === "rock" && aiChoice === "scissor") {
     return "userWin"
   } else if (userChoice === "scissor" && aiChoice === "paper") {
@@ -139,25 +139,28 @@ function playGame() {
   let validRoundsPlayed = 0
 
   while (validRoundsPlayed != 5) {
-    let roundResult = playRound(getUserChoice, getAiChoice)
+    let roundResult = playRound(getUserChoice(), getAiChoice())
     
     if (roundResult === "tie") {
       alert("Tie!")
-      return
     }
-
-    if (roundResult === "userWin") {
-      userScore += 1
-    } else if (roundResult === "aiWin") {
-      aiScore += 1
+    
+    if (roundResult != "tie") {   
+      if (roundResult === "userWin") {
+        userScore += 1
+      } else if (roundResult === "aiWin") {
+        aiScore += 1
+      }
+      validRoundsPlayed += 1
+      console.log("-------------- Round: " + validRoundsPlayed + "--------------")
+      console.log("User score:" + userScore)
+      console.log("AI score:" + aiScore)
+      console.log("---------------- END OF" + validRoundsPlayed + '----------------')
     }
-
-    validRoundsPlayed += 1
-    console.log("Round: " + validRoundsPlayed)
-    console.log("User score:" + validRoundsPlaye)
-    console.log("AI score:" + validRoundsPlaye)
   }
 
+  userScore = 0
+  aiScore = 0
   return true
 }
 
@@ -169,8 +172,8 @@ function playGame() {
 //  END
 
 while (true) {
-  let userDecision = prompt("Play") 
+  let userDecision = confirm("Play") 
   if (userDecision === true) {
-
+    playGame()
   }
 }
