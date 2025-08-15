@@ -1,8 +1,11 @@
 // Initialize user score and AI score
+let userScore = 0
+let aiScore = 0
 /* 
   Initialize shortcut variabales such as "random" for math.random 
   Make the value of random a whole number
 */
+let random = Math.floor(Math.random() * 3)
 /*
   Make a function called "getAiChoice" 
     Initilize variable "choice"
@@ -19,6 +22,19 @@
     return "choice"
 */
 
+function getAiChoice() {
+  let randomNum = random
+
+  if (randomNum === 1) {
+    return "rock"
+  } else if (randomNum === 2) {
+    return "paper"
+  } else if (randomNum === 3) {
+    return "scissor"
+  }
+
+  console.log(randomNum)
+}
 /*
   Make a function called "getUserChoice"
     Initialize variable "choice" and assign a value to it using "prompt"
