@@ -92,6 +92,19 @@ function getUserChoice() {
     return "aiWin"
 */
 
+function compareChoices(userChoice, aiChoice) {
+  if (userChoice === "rock" && aiChoice === "scissor") {
+    return "userWin"
+  } else if (userChoice === "scissor" && aiChoice === "paper") {
+    return "userWin"
+  } else if (userChoice === "paper" && aiChoice === "rock") {
+    return "userWin"
+  } else if (userChoice == aiChoice) {
+    return "tie"
+  }
+
+  return "aiWin"
+}
 
 /* 
   Make a function called "playRound" with two parameters: userChoice, AiChoice
