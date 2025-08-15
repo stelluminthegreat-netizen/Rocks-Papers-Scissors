@@ -1,0 +1,95 @@
+// Initialize user score and AI score
+/* 
+  Initialize shortcut variabales such as "random" for math.random 
+  Make the value of random a whole number
+*/
+/*
+  Make a function called "getAiChoice" 
+    Initilize variable "choice"
+    Initialize variable for choices: Rock, Paper, Scissor
+    Initialize a variable called "randomNum", generate a whole random number
+
+    IF randomNum is equal to 1
+      assign the value of "choice" to Rock
+    ELSEIF random num is equal to 2
+       assign the value of "choice" to Paper
+    ELSEIF random num is equal to 3
+       assign the value of "choice" to Scissor
+
+    return "choice"
+*/
+
+/*
+  Make a function called "getUserChoice"
+    Initialize variable "choice" and assign a value to it using "prompt"
+    Turn the value of "choice" into all lower case
+
+    IF choice is equal to "rock"
+      return choice
+    END
+
+    IF choice is equal to "paper"
+      return choice
+    END
+
+    IF choice is equal to "scissor"
+      return choice
+    END
+
+    Initialize a variable called "recursiveValue"
+    Call getUserChoice and assign it's return value to recursiveValue
+
+    return recursiveValue
+    
+*/
+
+/*
+  Make a function called "compareChoices" with two parameters: userChoice, aiChoice
+    Write a statement that says "rock is greater than scissor, scissor is greater then paper, and paper is greater than rock"
+    Only write IF statements for the possibilities of the user winning. If all is false, the Ai wins.
+
+    IF userChoice == "rock" and aiChoice == "scissor"
+      return "userWin"
+    ELSEIF userChoice == "scissor" and aiChoice == "paper"
+      return "userWin"
+    ELSIF userChoice == "paper" and aiChoice == "rock"
+      return "userWin"
+    ELSEIF userChoice == aiChoice
+      return "tie"
+    END
+
+    return "aiWin"
+*/
+
+
+/* 
+  Make a function called "playRound" with two parameters: userChoice, AiChoice
+
+    call compareChoices
+
+    return the value of compareChoices
+*/
+
+/*
+  Make a function called "playGame"
+    Initialize variable called "validRoundsPlayed"
+    WHILE validRoundsPlayed is not equal to 5
+      call getUserChoice and getAiChoice
+      call playRound()
+
+      IF the returned value of playRound is "tie"
+        tell user that round is invalid
+        return
+      END
+
+      retured value of playRound will determine if the userScore gets incremented or the aiScore
+      increment validRoundsPlayed by 1
+    END
+*/
+
+// WHILE true
+//  prompt the player to playGame
+//    IF yes
+//      call playGame
+//    END
+//  END
