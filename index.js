@@ -56,8 +56,23 @@ function getAiChoice() {
     Call getUserChoice and assign it's return value to recursiveValue
 
     return recursiveValue
-    
 */
+
+function getUserChoice() {
+  let choice = prompt("Rock, Paper, or Scissor?")
+  choice = choice.toLowerCase()
+
+  if (choice === "rock") {
+    return choice
+  } else if (choice === "paper") {
+    return choice
+  } else if (choice === "scissor") {
+    return choice
+  }
+
+  let recursiveValue = getUserChoice()
+  return recursiveValue
+}
 
 /*
   Make a function called "compareChoices" with two parameters: userChoice, aiChoice
