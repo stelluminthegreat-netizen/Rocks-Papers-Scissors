@@ -59,7 +59,7 @@ function getAiChoice() {
 */
 
 function getUserChoice() {
-  let choice = prompt("Rock, Paper, or Scissor?")
+  let choice = prompt("Rock, Paper, or Scissor?", String)
   choice = choice.toLowerCase()
 
   if (choice === "rock") {
@@ -114,6 +114,10 @@ function compareChoices(userChoice, aiChoice) {
     return the value of compareChoices
 */
 
+function playRound(userChoice, aiChoice) {
+  return compareChoices(userChoice, aiChoice)
+}
+
 /*
   Make a function called "playGame"
     Initialize variable called "validRoundsPlayed"
@@ -131,9 +135,42 @@ function compareChoices(userChoice, aiChoice) {
     END
 */
 
+function playGame() {
+  let validRoundsPlayed = 0
+
+  while (validRoundsPlayed != 5) {
+    let roundResult = playRound(getUserChoice, getAiChoice)
+    
+    if (roundResult === "tie") {
+      alert("Tie!")
+      return
+    }
+
+    if (roundResult === "userWin") {
+      userScore += 1
+    } else if (roundResult === "aiWin") {
+      aiScore += 1
+    }
+
+    validRoundsPlayed += 1
+    console.log("Round: " + validRoundsPlayed)
+    console.log("User score:" + validRoundsPlaye)
+    console.log("AI score:" + validRoundsPlaye)
+  }
+
+  return true
+}
+
 // WHILE true
 //  prompt the player to playGame
 //    IF yes
 //      call playGame
 //    END
 //  END
+
+while (true) {
+  let userDecision = prompt("Play") 
+  if (userDecision === true) {
+
+  }
+}
